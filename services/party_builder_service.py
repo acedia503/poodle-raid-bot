@@ -57,12 +57,11 @@ class PartyBuilderService:
                     info = await self.application_service.refresh_character_and_applications(app)
 
                     app.job = info["job"]
-                    app.item_level = info["item_level"]
                     app.combat_power = info["combat_power"]
 
                     print(
                         f"[API 조회 성공] {app.character_name} / "
-                        f"{app.job} / {app.item_level} / {app.combat_power}"
+                        f"{app.job} / {app.combat_power}"
                     )
 
                 except Exception as e:
@@ -346,7 +345,6 @@ class PartyBuilderService:
                         race=app.race,
                         server=app.server,
                         job=app.job,
-                        item_level=app.item_level,
                         combat_power=app.combat_power,
                     )
                 )
@@ -367,7 +365,6 @@ class PartyBuilderService:
                     race=app.race,
                     server=app.server,
                     job=app.job,
-                    item_level=app.item_level,
                     combat_power=app.combat_power,
                 )
             )
@@ -441,7 +438,6 @@ class PartyBuilderService:
                     race=app.race,
                     server=app.server,
                     job=app.job,
-                    item_level=app.item_level,
                     combat_power=app.combat_power,
                 )
             )

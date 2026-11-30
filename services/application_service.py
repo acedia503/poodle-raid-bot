@@ -73,11 +73,10 @@ class ApplicationService:
                     "race": existing_character.race,
                     "server": existing_character.server,
                     "job": existing_character.job,
-                    "item_level": existing_character.item_level,
                     "combat_power": existing_character.combat_power,
                 },
             }
-    
+
         character = self.character_repository.upsert(
             guild_id=guild_id,
             user_id=user_id,
@@ -86,14 +85,12 @@ class ApplicationService:
             race=info_race,
             server=info_server,
             job=info["job"],
-            item_level=info["item_level"],
             combat_power=info["combat_power"],
         )
 
         self.repository.bulk_update_character_snapshot(
             applications=existing_apps,
             job=character.job,
-            item_level=character.item_level,
             combat_power=character.combat_power,
         )
 
@@ -111,7 +108,6 @@ class ApplicationService:
                     "race": character.race,
                     "server": character.server,
                     "job": character.job,
-                    "item_level": character.item_level,
                     "combat_power": character.combat_power,
                 },
                 "applications": existing_apps,
@@ -135,7 +131,6 @@ class ApplicationService:
                         "race": character.race,
                         "server": character.server,
                         "job": character.job,
-                        "item_level": character.item_level,
                         "combat_power": character.combat_power,
                     },
                     "raid_name": channel_raid.raid_name,
@@ -151,7 +146,6 @@ class ApplicationService:
                     "race": existing_in_current_raid.race,
                     "server": existing_in_current_raid.server,
                     "job": existing_in_current_raid.job,
-                    "item_level": existing_in_current_raid.item_level,
                     "combat_power": existing_in_current_raid.combat_power,
                 },
                 "raid_name": channel_raid.raid_name,
@@ -159,8 +153,8 @@ class ApplicationService:
             }
 
         if (
-            channel_raid.min_item_level is not None
-            and character.item_level < channel_raid.min_item_level
+            channel_raid.min_combat_power is not None
+            and character.combat_power < channel_raid.min_combat_power
         ):
             return {
                 "action": "rejected",
@@ -170,11 +164,10 @@ class ApplicationService:
                     "race": character.race,
                     "server": character.server,
                     "job": character.job,
-                    "item_level": character.item_level,
                     "combat_power": character.combat_power,
-                    "min_item_level": channel_raid.min_item_level,
+                    "min_combat_power": channel_raid.min_combat_power,
                 },
-                "message": "입장 조건인 아이템 레벨이 충족하지 않습니다.",
+                "message": "입장 조건인 전투력이 충족하지 않습니다.",
             }
 
         application = RaidApplication(
@@ -187,7 +180,6 @@ class ApplicationService:
             race=character.race,
             server=character.server,
             job=character.job,
-            item_level=character.item_level,
             combat_power=character.combat_power,
             raid_name=channel_raid.raid_name,
             character_id=character.id,
@@ -202,7 +194,6 @@ class ApplicationService:
                 "race": character.race,
                 "server": character.server,
                 "job": character.job,
-                "item_level": character.item_level,
                 "combat_power": character.combat_power,
             },
             "raid_name": channel_raid.raid_name,
@@ -418,7 +409,6 @@ class ApplicationService:
             race=application.race,
             server=application.server,
             job=application.job,
-            item_level=application.item_level,
             combat_power=application.combat_power,
         )
         return True
@@ -447,7 +437,6 @@ class ApplicationService:
             race=application.race,
             server=application.server,
             job=info["job"],
-            item_level=info["item_level"],
             combat_power=info["combat_power"],
         )
 
@@ -464,7 +453,6 @@ class ApplicationService:
             self.repository.bulk_update_character_snapshot,
             applications=existing_apps,
             job=info["job"],
-            item_level=info["item_level"],
             combat_power=info["combat_power"],
         )
 

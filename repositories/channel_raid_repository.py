@@ -14,7 +14,7 @@ class ChannelRaidRepository:
             guild_id=row["guild_id"],
             channel_id=row["channel_id"],
             raid_name=row["raid_name"],
-            min_item_level=row["min_item_level"],
+            min_combat_power=row["min_combat_power"],
             is_active=bool(row["is_active"]),
             created_at=row["created_at"],
             updated_at=row["updated_at"],
@@ -60,13 +60,13 @@ class ChannelRaidRepository:
             cur.execute(
                 """
                 INSERT INTO channel_raids (
-                    guild_id, channel_id, raid_name, min_item_level, is_active
+                    guild_id, channel_id, raid_name, min_combat_power, is_active
                 )
                 VALUES (%s, %s, %s, %s, %s)
                 ON CONFLICT (channel_id)
                 DO UPDATE SET
                     raid_name = EXCLUDED.raid_name,
-                    min_item_level = EXCLUDED.min_item_level,
+                    min_combat_power = EXCLUDED.min_combat_power,
                     is_active = EXCLUDED.is_active,
                     updated_at = CURRENT_TIMESTAMP
                 RETURNING id
@@ -75,7 +75,7 @@ class ChannelRaidRepository:
                     channel_raid.guild_id,
                     channel_raid.channel_id,
                     channel_raid.raid_name,
-                    channel_raid.min_item_level,
+                    channel_raid.min_combat_power,
                     channel_raid.is_active,
                 ),
             )

@@ -12,7 +12,6 @@ class Character:
     race: str
     server: str
     job: str
-    item_level: int
     combat_power: int
     created_at: datetime | None = None
     updated_at: datetime | None = None

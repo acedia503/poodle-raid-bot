@@ -14,7 +14,6 @@ class PartyMemberView:
     race: str | None
     server: str | None
     job: str
-    item_level: int
     combat_power: int
 
 
@@ -27,7 +26,6 @@ class WaitingMemberView:
     race: str | None
     server: str | None
     job: str
-    item_level: int
     combat_power: int
 
 
@@ -132,7 +130,6 @@ class PartyManageService:
                 race=row.get("race"),
                 server=row.get("server"),
                 job=row["job"],
-                item_level=row["item_level"],
                 combat_power=row["combat_power"],
             )
             parties_map[key].members.append(member)
@@ -169,7 +166,6 @@ class PartyManageService:
                 race=row.get("race"),
                 server=row.get("server"),
                 job=row["job"],
-                item_level=row["item_level"],
                 combat_power=row["combat_power"],
             )
             for row in waiting_rows

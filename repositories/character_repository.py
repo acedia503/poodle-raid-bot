@@ -18,7 +18,6 @@ class CharacterRepository:
             race=row["race"],
             server=row["server"],
             job=row["job"],
-            item_level=row["item_level"],
             combat_power=row["combat_power"],
             created_at=row.get("created_at"),
             updated_at=row.get("updated_at"),
@@ -56,7 +55,6 @@ class CharacterRepository:
         race: str,
         server: str,
         job: str,
-        item_level: int,
         combat_power: int,
     ) -> Character:
         with self.database.get_connection() as conn:
@@ -66,15 +64,14 @@ class CharacterRepository:
                 INSERT INTO characters (
                     guild_id, user_id, user_name,
                     character_name, race, server,
-                    job, item_level, combat_power
+                    job, combat_power
                 )
-                VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
+                VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
                 ON CONFLICT (guild_id, character_name, race, server)
                 DO UPDATE SET
                     user_id = EXCLUDED.user_id,
                     user_name = EXCLUDED.user_name,
                     job = EXCLUDED.job,
-                    item_level = EXCLUDED.item_level,
                     combat_power = EXCLUDED.combat_power,
                     updated_at = CURRENT_TIMESTAMP
                 RETURNING *
@@ -87,7 +84,6 @@ class CharacterRepository:
                     race,
                     server,
                     job,
-                    item_level,
                     combat_power,
                 ),
             )

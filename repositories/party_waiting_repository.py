@@ -23,13 +23,12 @@ class PartyWaitingMemberRepository:
                 race,
                 server,
                 job,
-                item_level,
                 combat_power
-            ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+            ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
             ON CONFLICT (session_id, user_id, character_name)
             DO NOTHING
         """
-    
+
         with self.db.get_connection() as conn:
             cur = conn.cursor()
             for member in waiting_members:
@@ -47,7 +46,6 @@ class PartyWaitingMemberRepository:
                         member.race,
                         member.server,
                         member.job,
-                        member.item_level,
                         member.combat_power,
                     ),
                 )
@@ -97,7 +95,6 @@ class PartyWaitingMemberRepository:
         race: str | None,
         server: str | None,
         job: str,
-        item_level: int,
         combat_power: int,
     ) -> None:
         query = """
@@ -113,9 +110,8 @@ class PartyWaitingMemberRepository:
                 race,
                 server,
                 job,
-                item_level,
                 combat_power
-            ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+            ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
         """
         with self.db.get_connection() as conn:
             cur = conn.cursor()
@@ -133,7 +129,6 @@ class PartyWaitingMemberRepository:
                     race,
                     server,
                     job,
-                    item_level,
                     combat_power,
                 ),
             )

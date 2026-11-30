@@ -108,7 +108,6 @@ class ApplicationCommand(commands.Cog):
 
         parts.extend([
             app.job,
-            str(app.item_level),
             f"{app.combat_power:,}",
         ])
 
@@ -385,7 +384,6 @@ class ApplicationCommand(commands.Cog):
                         "race": app.race,
                         "server": app.server,
                         "job": app.job,
-                        "item_level": app.item_level,
                         "combat_power": app.combat_power,
                     },
                     "cancelled",

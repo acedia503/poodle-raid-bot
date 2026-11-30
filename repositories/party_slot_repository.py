@@ -93,11 +93,10 @@ class PartySlotRepository:
                 race,
                 server,
                 job,
-                item_level,
                 combat_power
-            ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+            ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
         """
-    
+
         with self.db.get_connection() as conn:
             cur = conn.cursor()
             for slot in slots:
@@ -119,7 +118,6 @@ class PartySlotRepository:
                         slot.race,
                         slot.server,
                         slot.job,
-                        slot.item_level,
                         slot.combat_power,
                     ),
                 )
@@ -145,9 +143,8 @@ class PartySlotRepository:
                 race,
                 server,
                 job,
-                item_level,
                 combat_power
-            ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+            ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
         """
         with self.db.get_connection() as conn:
             cur = conn.cursor()
@@ -169,7 +166,6 @@ class PartySlotRepository:
                     slot.race,
                     slot.server,
                     slot.job,
-                    slot.item_level,
                     slot.combat_power,
                 ),
             )

@@ -50,7 +50,6 @@ class PartyModifyService:
             race=slot["race"] if isinstance(slot, dict) else slot.race,
             server=slot["server"] if isinstance(slot, dict) else slot.server,
             job=slot["job"] if isinstance(slot, dict) else slot.job,
-            item_level=slot["item_level"] if isinstance(slot, dict) else slot.item_level,
             combat_power=slot["combat_power"] if isinstance(slot, dict) else slot.combat_power,
         )
 
@@ -119,7 +118,6 @@ class PartyModifyService:
                 race=waiting["race"] if isinstance(waiting, dict) else waiting.race,
                 server=waiting["server"] if isinstance(waiting, dict) else waiting.server,
                 job=waiting["job"] if isinstance(waiting, dict) else waiting.job,
-                item_level=waiting["item_level"] if isinstance(waiting, dict) else waiting.item_level,
                 combat_power=waiting["combat_power"] if isinstance(waiting, dict) else waiting.combat_power,
             )
         )

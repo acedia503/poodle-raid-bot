@@ -147,7 +147,7 @@ class ApplicationMultiSelect(discord.ui.Select):
     def __init__(self, applications, selected_ids, refresh_callback):
         options = [
             discord.SelectOption(
-                label=f"{idx}. {app.character_name} | {app.job} | {app.item_level} | {app.combat_power:,}",
+                label=f"{idx}. {app.character_name} | {app.job} | {app.combat_power:,}",
                 description=f"{app.user_name}",
                 value=str(app.id),
                 default=(app.id in selected_ids),

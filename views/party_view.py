@@ -46,7 +46,6 @@ def _member_status_line(member, show_race_server: bool) -> str:
     race = _safe_get(member, "race", "")
     server = _safe_get(member, "server", "")
     job = _safe_get(member, "job", "")
-    item_level = _safe_get(member, "item_level", "")
     combat_power = _safe_get(member, "combat_power", "")
 
     parts = [user_name, character_name]
@@ -56,7 +55,6 @@ def _member_status_line(member, show_race_server: bool) -> str:
 
     parts.extend([
         job,
-        f"{item_level}" if item_level != "" else "",
         f"{combat_power:,}" if isinstance(combat_power, int) else str(combat_power),
     ])
 

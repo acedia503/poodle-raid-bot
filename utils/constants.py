@@ -79,23 +79,19 @@ SERVER_ID_TO_NAME = {
 RAID_PRESETS = [
     {
         "name": "루드라",
-        "min_item_level": 2700,
+        "min_combat_power": 150000,
     },
     {
-        "name": "정화소",
-        "min_item_level": 3500,
+        "name": "침식의 정화소",
+        "min_combat_power": 200000,
     },
     {
-        "name": "무스펠",
-        "min_item_level": 4500,
+        "name": "무스펠의 성배",
+        "min_combat_power": 450000,
     },
     {
-        "name": "비비탄_보통",
-        "min_item_level": 6000,
-    },
-    {
-        "name": "비비탄_어려움",
-        "min_item_level": 6200,
+        "name": "비탄의 설원",
+        "min_combat_power": 800000,
     },
 ]
 
