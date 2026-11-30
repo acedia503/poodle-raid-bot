@@ -53,7 +53,6 @@ class Database:
                 guild_id BIGINT NOT NULL,
                 channel_id BIGINT NOT NULL UNIQUE,
                 raid_name TEXT NOT NULL,
-                min_item_level INTEGER NULL,
                 is_active BOOLEAN NOT NULL DEFAULT TRUE,
                 created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
                 updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -64,6 +63,12 @@ class Database:
             cur.execute("""
             ALTER TABLE channel_raids
             ADD COLUMN IF NOT EXISTS min_combat_power INTEGER NULL
+            """)
+
+            # 신청 기준이 아이템 레벨 -> 전투력으로 변경되어 더 이상 쓰지 않는 컬럼
+            cur.execute("""
+            ALTER TABLE channel_raids
+            DROP COLUMN IF EXISTS min_item_level
             """)
 
             # 캐릭터 정보
@@ -77,7 +82,6 @@ class Database:
                 race TEXT NOT NULL,
                 server TEXT NOT NULL,
                 job TEXT NOT NULL,
-                item_level INTEGER NOT NULL,
                 combat_power INTEGER NOT NULL,
                 created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
                 updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -85,11 +89,10 @@ class Database:
             )
             """)
 
-            # 신청 기준이 아이템 레벨 -> 전투력으로 변경되어 더 이상 채우지 않는 컬럼.
-            # 과거 데이터 보존을 위해 컬럼 자체는 남겨두고 NOT NULL 제약만 해제한다.
+            # 신청 기준이 아이템 레벨 -> 전투력으로 변경되어 더 이상 쓰지 않는 컬럼
             cur.execute("""
             ALTER TABLE characters
-            ALTER COLUMN item_level DROP NOT NULL
+            DROP COLUMN IF EXISTS item_level
             """)
 
             # 레이드 신청
@@ -104,7 +107,6 @@ class Database:
                 race TEXT NOT NULL,
                 server TEXT NOT NULL,
                 job TEXT NOT NULL,
-                item_level INTEGER NOT NULL,
                 combat_power INTEGER NOT NULL,
                 raid_name TEXT NOT NULL,
                 created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -115,7 +117,7 @@ class Database:
 
             cur.execute("""
             ALTER TABLE raid_applications
-            ALTER COLUMN item_level DROP NOT NULL
+            DROP COLUMN IF EXISTS item_level
             """)
 
             cur.execute("""
@@ -175,7 +177,6 @@ class Database:
                 user_name TEXT NOT NULL,
                 character_name TEXT NOT NULL,
                 job TEXT NOT NULL,
-                item_level INTEGER NOT NULL,
                 combat_power INTEGER NOT NULL,
                 created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
                 UNIQUE(session_id, group_no, party_no, slot_no)
@@ -184,7 +185,7 @@ class Database:
 
             cur.execute("""
             ALTER TABLE party_slots
-            ALTER COLUMN item_level DROP NOT NULL
+            DROP COLUMN IF EXISTS item_level
             """)
 
             # 대기 인원
@@ -200,7 +201,6 @@ class Database:
                 user_name TEXT NOT NULL,
                 character_name TEXT NOT NULL,
                 job TEXT NOT NULL,
-                item_level INTEGER NOT NULL,
                 combat_power INTEGER NOT NULL,
                 created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
                 UNIQUE(session_id, user_id, character_name)
@@ -209,7 +209,7 @@ class Database:
 
             cur.execute("""
             ALTER TABLE party_waiting_members
-            ALTER COLUMN item_level DROP NOT NULL
+            DROP COLUMN IF EXISTS item_level
             """)
 
             # 롤 신청
