@@ -28,7 +28,7 @@ class MessageService:
 
         embed.description = (
             f"**레이드명** : {channel_raid.raid_name}\n"
-            f"**입장조건** : {channel_raid.min_item_level if channel_raid.min_item_level is not None else '-'}"
+            f"**입장조건** : {f'{channel_raid.min_combat_power:,}' if channel_raid.min_combat_power is not None else '-'}"
         )
         return embed
 
@@ -38,7 +38,6 @@ class MessageService:
             f"**직업** : {info.get('job')}\n"
             f"**종족** : {info.get('race')}\n"
             f"**서버** : {info.get('server')}\n"
-            f"**아이템레벨** : {info.get('item_level')}\n"
             f"**전투력** : {int(info.get('combat_power') or 0):,}"
         )
 
@@ -68,86 +67,82 @@ class MessageService:
     
             lines.extend([
                 f"**직업** : {info['job']}",
-                f"**아이템레벨** : {info['item_level']}",
                 f"**전투력** : {info['combat_power']:,}",
             ])
-    
+
             return discord.Embed(
                 description=title + "\n\n" + "\n".join(lines),
                 color=discord.Color.green(),
             )
-    
+
         if result_type == "rejected":
             title = f"⛔ {raid_name} 신청 불가"
-    
+
             lines = [
                 f"**캐릭터명** : {info['character_name']}",
             ]
-    
+
             if show_identity:
                 lines.append(f"**종족** : {info['race']}")
                 lines.append(f"**서버** : {info['server']}")
-    
+
             lines.extend([
                 f"**직업** : {info['job']}",
-                f"**아이템레벨** : {info['item_level']}",
                 f"**전투력** : {info['combat_power']:,}",
                 "",
-                "**사유** : 입장 조건인 아이템 레벨이 충족하지 않습니다.",
+                "**사유** : 입장 조건인 전투력이 충족하지 않습니다.",
             ])
-    
-            min_item_level = info.get("min_item_level")
-            if min_item_level is not None:
-                lines.append(f"**입장조건** : [아이템레벨] {min_item_level}")
-    
+
+            min_combat_power = info.get("min_combat_power")
+            if min_combat_power is not None:
+                lines.append(f"**입장조건** : [전투력] {min_combat_power:,}")
+
             return discord.Embed(
                 description=title + "\n\n" + "\n".join(lines),
                 color=discord.Color.red(),
             )
-    
+
         if result_type == "already_exists_other_user":
             title = f"⚠️ {raid_name} 신청 중복"
-    
+
             lines = [
                 f"**디코유저** : {info.get('user_name', '-')}",
                 f"**캐릭터명** : {info['character_name']}",
             ]
-    
+
             if show_identity:
                 lines.append(f"**종족** : {info['race']}")
                 lines.append(f"**서버** : {info['server']}")
-    
+
             lines.extend([
                 f"**직업** : {info['job']}",
-                f"**아이템레벨** : {info['item_level']}",
                 f"**전투력** : {info['combat_power']:,}",
                 "",
                 "**사유** : 해당 캐릭터는 다른 유저의 캐릭터로 등록되어 있습니다. 관리자에게 문의해주세요.",
             ])
-    
+
             return discord.Embed(
                 description=title + "\n\n" + "\n".join(lines),
                 color=discord.Color.orange(),
             )
-    
+
         if result_type in ("show_current", "updated"):
             title = f"🔄 {raid_name} 신청 정보가 업데이트되었습니다."
         elif result_type == "cancelled":
             title = f"❌ {raid_name} 신청 취소 완료"
         else:
             title = f"{raid_name} 신청 정보"
-    
+
         lines = [
             f"**캐릭터명** : {info['character_name']}",
         ]
-    
+
         if show_identity:
             lines.append(f"**종족** : {info['race']}")
             lines.append(f"**서버** : {info['server']}")
-    
+
         lines.extend([
             f"**직업** : {info['job']}",
-            f"**아이템레벨** : {info['item_level']}",
             f"**전투력** : {info['combat_power']:,}",
         ])
     
@@ -172,7 +167,6 @@ class MessageService:
 
         lines.extend([
             f"**직업** : {info['job']}",
-            f"**아이템레벨** : {info['item_level']}",
             f"**전투력** : {info['combat_power']:,}",
             "",
             "신청 레이드",
@@ -210,12 +204,12 @@ class MessageService:
             if show_identity:
                 lines.append(
                     f"{idx}. {app.user_name} | {app.character_name} | {app.race} | {app.server} | "
-                    f"{app.job} | {app.item_level} | {app.combat_power:,}"
+                    f"{app.job} | {app.combat_power:,}"
                 )
             else:
                 lines.append(
                     f"{idx}. {app.user_name} | {app.character_name} | "
-                    f"{app.job} | {app.item_level} | {app.combat_power:,}"
+                    f"{app.job} | {app.combat_power:,}"
                 )
 
         embed.description = "\n".join(lines)
@@ -238,12 +232,12 @@ class MessageService:
             if show_identity:
                 lines.append(
                     f"{idx}. {app.user_name} | {app.character_name} | {app.race} | {app.server} | "
-                    f"{app.job} | {app.item_level} | {app.combat_power:,}"
+                    f"{app.job} | {app.combat_power:,}"
                 )
             else:
                 lines.append(
                     f"{idx}. {app.user_name} | {app.character_name} | "
-                    f"{app.job} | {app.item_level} | {app.combat_power:,}"
+                    f"{app.job} | {app.combat_power:,}"
                 )
 
         embed.description = "\n".join(lines)

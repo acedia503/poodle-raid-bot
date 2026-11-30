@@ -60,7 +60,7 @@ class RaidService:
             guild_id=guild_id,
             channel_id=channel_id,
             raid_name=preset["name"],
-            min_item_level=preset["min_item_level"],
+            min_combat_power=preset["min_combat_power"],
             is_active=True,
         )
         return self.channel_raid_repository.upsert(channel_raid)

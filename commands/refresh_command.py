@@ -42,7 +42,7 @@ class RefreshCommand(commands.Cog):
             )
 
         lines = [
-            f"{idx}. {application.character_name} / {info['item_level']} / {info['combat_power']:,}"
+            f"{idx}. {application.character_name} / {info['combat_power']:,}"
             for idx, (application, info) in enumerate(success, start=1)
         ]
         for application, exc in failed:

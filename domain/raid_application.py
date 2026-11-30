@@ -14,7 +14,6 @@ class RaidApplication:
     race: str
     server: str
     job: str
-    item_level: int
     combat_power: int
     raid_name: str
     character_id: int | None = None

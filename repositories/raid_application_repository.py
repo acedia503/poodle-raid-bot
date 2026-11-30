@@ -19,7 +19,6 @@ class RaidApplicationRepository:
             race=row["race"],
             server=row["server"],
             job=row["job"],
-            item_level=row["item_level"],
             combat_power=row["combat_power"],
             raid_name=row["raid_name"],
             character_id=row.get("character_id"),  # 추가
@@ -35,10 +34,10 @@ class RaidApplicationRepository:
                 INSERT INTO raid_applications (
                     guild_id, channel_id, user_id, user_name,
                     character_name, race, server,
-                    job, item_level, combat_power, raid_name,
+                    job, combat_power, raid_name,
                     character_id
                 )
-                VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+                VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
                 RETURNING id
                 """,
                 (
@@ -50,7 +49,6 @@ class RaidApplicationRepository:
                     application.race,
                     application.server,
                     application.job,
-                    application.item_level,
                     application.combat_power,
                     application.raid_name,
                     application.character_id,
@@ -188,7 +186,6 @@ class RaidApplicationRepository:
         self,
         applications: list[RaidApplication],
         job: str,
-        item_level: int,
         combat_power: int,
     ) -> int:
         if not applications:
@@ -204,12 +201,11 @@ class RaidApplicationRepository:
                 """
                 UPDATE raid_applications
                 SET job = %s,
-                    item_level = %s,
                     combat_power = %s,
                     updated_at = CURRENT_TIMESTAMP
                 WHERE id = ANY(%s)
                 """,
-                (job, item_level, combat_power, ids),
+                (job, combat_power, ids),
             )
             return cur.rowcount
 
@@ -397,21 +393,19 @@ class RaidApplicationRepository:
         self,
         application_id: int,
         job: str,
-        item_level: int,
         combat_power: int,
     ) -> None:
         query = """
             UPDATE raid_applications
             SET
                 job = %s,
-                item_level = %s,
                 combat_power = %s,
                 updated_at = CURRENT_TIMESTAMP
             WHERE id = %s
         """
         with self.database.get_connection() as conn:
             cur = conn.cursor()
-            cur.execute(query, (job, item_level, combat_power, application_id))
+            cur.execute(query, (job, combat_power, application_id))
 
     def search_distinct_users_by_guild_raid_and_keyword(
         self,

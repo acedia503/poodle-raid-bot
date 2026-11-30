@@ -8,7 +8,7 @@ class ChannelRaid:
     guild_id: int
     channel_id: int
     raid_name: str
-    min_item_level: Optional[int]
+    min_combat_power: Optional[int]
     is_active: bool = True
     created_at: Optional[str] = None
     updated_at: Optional[str] = None

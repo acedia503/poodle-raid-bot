@@ -40,7 +40,6 @@ class BaseApiService(ABC):
             return {
                 "character_name": str(raw_data.get("character_name") or "-").strip(),
                 "job": str(raw_data.get("job") or "-").strip(),
-                "item_level": int(raw_data.get("item_level") or 0),
                 "combat_power": int(raw_data.get("combat_power") or 0),
                 "server": str(raw_data.get("server") or "-").strip(),
                 "race": str(raw_data.get("race") or "-").strip(),
@@ -62,7 +61,6 @@ class MockApiService(BaseApiService):
         return {
             "character_name": character_name.strip(),
             "job": "수호성",
-            "item_level": 3394,
             "combat_power": 247499,
             "server": server or "기본서버",
             "race": race or "기본종족",
@@ -193,14 +191,8 @@ class HttpApiService(BaseApiService):
         )
 
         # 아툴 기준:
-        # combat_power  = 아이템 레벨
+        # combat_power  = 아이템 레벨 (더 이상 사용하지 않음)
         # combat_power2 = 실제 전투력
-        item_level = (
-            data.get("item_level")
-            or data.get("combat_power")
-            or 0
-        )
-
         combat_power = (
             data.get("combat_power2")
             or data.get("nc_combat_power")
@@ -211,7 +203,6 @@ class HttpApiService(BaseApiService):
         return {
             "character_name": self._clean_html(str(character_name)),
             "job": str(job).strip(),
-            "item_level": int(item_level or 0),
             "combat_power": int(combat_power or 0),
             "server": str(data.get("server") or "-").strip(),
             "race": str(data.get("race") or "-").strip(),

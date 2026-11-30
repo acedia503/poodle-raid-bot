@@ -10,6 +10,5 @@ def format_application_summary(application) -> str:
     return (
         f"{application.character_name} / "
         f"{application.job} / "
-        f"IL {application.item_level} / "
         f"CP {format_number(application.combat_power)}"
     )
