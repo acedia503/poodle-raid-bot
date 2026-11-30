@@ -82,15 +82,15 @@ RAID_PRESETS = [
         "min_combat_power": 150000,
     },
     {
-        "name": "침식의 정화소",
+        "name": "정화소",
         "min_combat_power": 200000,
     },
     {
-        "name": "무스펠의 성배",
+        "name": "무스펠",
         "min_combat_power": 450000,
     },
     {
-        "name": "비탄의 설원",
+        "name": "비비탄",
         "min_combat_power": 800000,
     },
 ]
